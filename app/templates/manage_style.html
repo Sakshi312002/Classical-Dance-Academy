@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Dance Styles{% endblock %}
+
+{% block content %}
+
+<style>
+  .custom-thead {
+    background-color: #8b0000 !important;
+    color: white !important;
+  }
+
+  .custom-thead th {
+    background-color: #8b0000 !important;
+    color: white !important; 
+  }
+</style>
+
+<body style="background-color: #fffaf0;">
+  <div class="container my-4 pb-5">
+    <h2 class="fw-bold text-center mb-4" style="color: #8B0000;">Manage Dance Styles</h2>
+
+    <div class="text-end mb-4">
+      <a href="{{ url_for('routes_bp.add_style') }}" class="btn btn-success">Add New Style</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="custom-thead">
+          <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Image</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for style in styles %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ style.name }}</td>
+            <td>
+              <img src="{{ url_for('static', filename='image/' ~ style.image_filename) }}" width="50" height="50" style="object-fit: cover;">
+            </td>
+            <td>{{ style.description[:80] }}...</td>
+            <td>
+              <div class="d-flex flex-column flex-md-row justify-content-center gap-2">
+                <a href="{{ url_for('routes_bp.edit_style', style_id=style.id) }}" class="btn btn-sm btn-warning w-100 w-md-auto">Edit</a>
+                <a href="{{ url_for('routes_bp.delete_style', style_id=style.id) }}" class="btn btn-danger btn-sm w-100 w-md-auto" onclick="return confirm('Are you sure?')">Delete</a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+
+{% endblock %}

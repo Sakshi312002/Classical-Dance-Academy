@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #fffaf0;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .superadmin-profile {
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .superadmin-profile img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #800000;
+        margin-bottom: 15px;
+    }
+
+    .superadmin-profile h3 {
+        margin: 10px 0 5px 0;
+        color: #800000;
+    }
+
+    .superadmin-profile p {
+        margin: 0;
+        color: #555;
+    }
+
+    .dashboard-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .dashboard-button {
+        width: 220px;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .dashboard-button:hover {
+        opacity: 0.9;
+        transform: scale(1.03);
+    }
+
+    .btn-admin {
+        background: linear-gradient(135deg, #f85032 0%, #e73827 100%);
+    }
+    
+    .chart-container {
+        width: 100%;
+        max-width: 500px;
+        aspect-ratio: 1 / 1;
+        position: relative;
+        padding-bottom: 80px;
+    }
+
+    @media (max-width: 576px) {
+        .dashboard-button {
+            width: 50%;
+        }
+
+        .chart-container {
+            max-width: 500px;
+            padding-bottom: 80px;
+            aspect-ratio: 1 / 1;
+            
+        }
+
+    }
+</style>
+
+<div class="container my-5">
+    <div class="superadmin-profile">
+        {% if user.photo %}
+            <img src="{{ url_for('static', filename=user.photo.split('static/')[-1]) }}" alt="Superadmin Photo" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;">
+        {% else %}
+            <i class="bi bi-person-circle mb-3" style="font-size: 60px; color: #007bff;"></i>
+        {% endif %}
+        <h3>Welcome, {{ user.name }}!</h3>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong> {{ user.role }}</p>
+    </div>
+</div>
+
+
+    <div class="dashboard-buttons">
+        <a href="{{ url_for('routes_bp.add_admin') }}" class="dashboard-button btn-admin">
+            <i class="bi bi-person-plus-fill me-2"></i> Add Admin
+        </a>
+        <a href="{{ url_for('routes_bp.admin_list') }}" class="dashboard-button btn-admin">
+            <i class="bi bi-card-list me-2"></i> Admin List
+        </a>
+        <a href="{{ url_for('routes_bp.view_audit_logs') }}" class="dashboard-button btn-admin">
+            <i class="bi bi-journal-text me-2"></i> View Audit Logs
+        </a>
+        <a href="{{ url_for('routes_bp.add_instructor') }}" class="dashboard-button btn-admin">
+            <i class="bi bi-person-plus me-2"></i> Add Instructor
+        </a>
+
+    </div>
+
+
+<!-- Chart Section -->
+<div class="d-flex flex-column align-items-center mt-2">
+    <h4 style="color: #800000; font-family: 'Poppins', sans-serif; font-weight: 600; margin-top: 40px;">Style-wise Admissions</h4>
+
+    <div class="chart-container">
+        <canvas id="styleChart"></canvas>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+<script>
+    const ctx = document.getElementById('styleChart').getContext('2d');
+    const labels = {{ style_labels | tojson }};
+    const counts = {{ style_counts | tojson }};
+
+    const total = counts.reduce((a, b) => a + b, 0);
+
+    const styleChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: counts,
+                backgroundColor: [
+                    '#FF6384', '#36A2EB', '#FFCE56', '#66BB6A', '#BA68C8', '#FFA726', '#26C6DA'
+                ],
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: {
+                        padding: 25,
+                        boxWidth: 24,
+                        font: {
+                            size: 13
+                        }
+                    }
+                },
+                datalabels: {
+                    color: '#000',
+                    font: {
+                        weight: 'bold',
+                        size: 12
+                    },
+                    formatter: function(value, context) {
+                        const label = context.chart.data.labels[context.dataIndex];
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${label}\n${value} (${percentage}%)`;
+                    }
+                }
+            }
+        },
+        plugins: [ChartDataLabels]
+    });
+</script>
+
+{% endblock %}

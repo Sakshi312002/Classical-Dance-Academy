@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .custom-thead {
+        background-color: #8b0000 !important;
+        color: white !important;
+    }
+
+    .custom-thead th {
+        background-color: #8b0000 !important;
+        color: white !important;
+    }
+    @media (max-width: 576px) {
+        .table-responsive {
+            margin-bottom: 80px;  
+        }
+    }
+</style>
+
+<body style="background-color: #fffaf0;">
+<div class="container text-center mt-4 mb-4 pt-4">
+    <h2 class="fw-bold" style="color: #8B0000;">Audit Logs</h2>
+</div>
+
+<div class="container mt-3">
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="custom-thead">
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Admin</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.timestamp|time_ago_detailed }}</td>
+                    <td>{{ log.admin.name if log.admin else 'Unknown' }}</td>
+                    <td>{{ log.action }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+ 

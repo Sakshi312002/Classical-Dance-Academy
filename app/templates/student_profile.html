@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<body style="background-color: #fffaf0;">
+
+<div class="profile-content" style="background-color: #fffaf0; min-height: 90vh; padding: 40px 20px;">
+    <div class="container">
+        <div class="text-center mb-2">
+            <h2 class="fw-bold profile-heading">My Profile</h2>
+        </div>
+
+        <div class="profile-box mx-auto">
+            <div class="text-center mb-4">
+                {% if student.photo %}
+                    <img src="{{ url_for('static', filename='image/' ~ student.photo) }}" alt="Profile Photo" class="img-thumbnail" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
+                {% else %}
+                    <img src="{{ url_for('static', filename='image/default.png') }}" alt="No Photo" class="img-thumbnail" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;">
+                {% endif %}
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label><strong>Full Name:</strong></label> {{ student.student_name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>DOB:</strong></label> {{ student.dob }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Email:</strong></label> {{ student.email }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Contact:</strong></label> {{ student.contact }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Style:</strong></label> {{ student.style.name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Level:</strong></label> {{ student.level }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Schedule:</strong></label> {{ student.schedule }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Day:</strong></label> {{ student.day }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Time:</strong></label> {{ student.time }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label><strong>Instructor:</strong></label> {{ student.instructor.name }}
+                </div>
+                <div class="col-12 mb-3">
+                    <label><strong>Description:</strong></label> {{ student.description }}
+                </div>
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('routes_bp.student_login') }}" class="btn px-4 me-2" style="background-color: darkred; color: white;">Back</a>
+                    <a href="{{ url_for('routes_bp.student_id_card', student_id=student.id) }}" class="btn px-4" style="background-color: darkred; color: white;">View ID Card</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Instructors | RhythmWave{% endblock %}
+
+{% block content %}
+
+<style>
+.instructors-section {
+  padding: 80px 20px;
+  background: #fffaf0;
+  text-align: center;
+}
+
+.instructor-heading {
+  font-size: 2.2rem;
+  margin-bottom: 25px; 
+  font-family: 'Cinzel Decorative', cursive;
+  color: #800000;
+}
+
+.instructor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  justify-items: center;
+  padding: 0 10px;
+  margin-top: 80px;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 280px;
+  height: 380px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  backface-visibility: hidden;
+}
+
+
+.flip-card-front {
+  background-color: #fff1e6;;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px solid #e0cfcf
+}
+
+.circle-image {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #800000;
+  margin-bottom: 15px;
+}
+
+.circle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instructor-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #800000;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.instructor-specialization {
+  font-size: 14px;
+  font-style: italic;
+  color: #5c5c5c;
+}
+
+
+.flip-card-back {
+  background-color: #800000;
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 25px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flip-card-back .desc {
+  font-size: 16px;
+  font-style: italic;
+  color: #ffdede;
+}
+</style>
+
+<section class="instructors-section">
+  <h1 class="instructor-heading">Meet Our Expert Instructors</h1>
+
+  <div class="instructor-grid">
+    {% for instructor in instructors %}
+    <div class="flip-card">
+      <div class="flip-card-inner">
+
+        <!-- FRONT -->
+        <div class="flip-card-front">
+          <div class="circle-image">
+            <img src="{{ url_for('static', filename='image/' ~ instructor.photo) }}" alt="{{ instructor.name }}">
+          </div>
+          <div class="instructor-name">{{ instructor.name }}</div>
+          <div class="instructor-specialization"><strong>Specialization:</strong> {{ instructor.specialization }}</div>
+        </div>
+
+        <!-- BACK -->
+        <div class="flip-card-back">
+          {% if instructor.description %}
+            <p class="desc">{{ instructor.description }}</p>
+          {% else %}
+            <p class="desc">No description provided.</p>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

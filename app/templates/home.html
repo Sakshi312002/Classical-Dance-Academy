@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to RhythmWave</h1>
+        <p>Every great journey begins with a single step — take yours through classical dance.</p>
+    </div>
+</section>
+
+<!-- Chatbot Icon Button -->
+<button id="chatbot-icon" title="Ask something">
+  <i class="bi bi-info-circle-fill"></i>
+</button>
+
+<!-- Chatbox -->
+<div id="chatbox" class="chatbox">
+  <div class="chat-header">
+    <span>Ask RhythmWave</span>
+    <button onclick="toggleChatbox()">×</button>
+  </div>
+  <div id="chat-messages" class="chat-messages"></div>
+  <form id="chat-form">
+    <input type="text" id="chat-input" placeholder="Ask about classes, fees, timings..."  autocomplete="off"  required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<style>
+  #chatbot-icon {
+    position: fixed;
+    bottom: 60px;
+    right: 20px;
+    background-color: #a00000;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 12px 15px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  }
+
+  .chatbox {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    max-height: 500px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+
+  .chat-header {
+    background-color: #a00000;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 10px 10px;
+    overflow-y: auto;
+    font-size: 14px;
+    height: 350px;
+  }
+
+  #chat-form {
+    display: flex;
+    border-top: 1px solid #ccc;
+  }
+
+  #chat-input {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  #chat-form button {
+    background-color: #a00000;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+  }
+</style>
+
+<script>
+
+  function toggleChatbox() {
+    const box = document.getElementById('chatbox');
+    if (box) {
+      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+      box.style.flexDirection = 'column';
+    }
+  }
+  
+document.addEventListener("DOMContentLoaded", function () {
+  const chatForm = document.getElementById('chat-form');
+  if (chatForm) {
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      if (message) {
+        addMessage("You", message);
+        getBotReply(message);
+        input.value = '';
+      }
+    });
+  }
+
+  function addMessage(sender, text) {
+    const chat = document.getElementById('chat-messages');
+    if (chat) {
+      const msg = document.createElement('div');
+      msg.innerHTML = `<strong>${sender}:</strong> ${text}`;
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  }
+
+  function getBotReply(userMsg) {
+    const msg = userMsg.toLowerCase();
+    let reply = "I'm sorry, I didn't understand. Please ask about fees, timings, classes, etc.";
+
+    if (msg.includes("fee") || msg.includes("fees") || msg.includes("cost") || msg.includes("charge")) {
+        reply = "Fees vary by style. Bharatanatyam: ₹1200/month, Kathak: ₹1000/month, Odissi: ₹1000/month, Kuchipudi: ₹1300/month."
+    } else if (msg.includes("timing") || msg.includes("time") || msg.includes("schedule") || msg.includes("when")) {
+        reply = "Our classes run from 7 AM to 7 PM, Monday to Saturday."
+    } else if (msg.includes("batch") || msg.includes("class") || msg.includes("group")) {
+        reply = "We have beginner and advanced batches in the morning, afternoon, and evening."
+    } else if (msg.includes("location") || msg.includes("where") || msg.includes("place")) {
+        reply = "We are located near ST Stand Rankala, Kolhapur."
+    } else if (msg.includes("style") || msg.includes("dance")) {
+        reply = "We offer Bharatanatyam, Kathak, Odissi, and Kuchipudi styles."
+    }
+
+    setTimeout(() => addMessage("Bot", reply), 500);
+  }
+
+  const chatbotIcon = document.getElementById('chatbot-icon');
+  if (chatbotIcon) {
+    chatbotIcon.addEventListener('click', toggleChatbox);
+  }
+});
+</script>
+
+{% endblock %}

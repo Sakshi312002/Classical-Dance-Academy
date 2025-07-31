@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="background-color: #fffaf0; min-height: 80vh; display: flex; justify-content: center; align-items: center; padding: 40px 15px;">
+    
+    <div style="background-color: #fdf6f0; border-radius: 15px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); max-width: 400px; width: 100%; padding: 30px 25px;">
+        
+        <h2 style="text-align: center; font-size: 30px; color: #800000; font-family: 'Cinzel Decorative', cursive; margin-bottom: 25px;">
+            Admin Login
+        </h2>
+        
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-3">
+                <label class="form-label fw-bold" style="color: #800000;">{{ form.username.label.text }}</label>
+                {{ form.username(class="form-control", placeholder="Enter Username") }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold" style="color: #800000;">{{ form.password.label.text }}</label>
+                {{ form.password(class="form-control", placeholder="Enter Password") }}
+            </div>
+
+            <div class="text-center mt-4">
+                {{ form.submit(class="btn", style="background-color: #800000; color: white; font-weight: bold; padding: 10px 20px; border-radius: 5px;") }}
+            </div>
+            <div class="text-center mt-3">
+                <a href="{{ url_for('routes_bp.reset_request', from_user='admin') }}" style="color: #800000; text-decoration: underline; font-weight: bold;">
+                    Forgot Password?
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

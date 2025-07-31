@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+{% block title %}Join Dance Class{% endblock %}
+{% block content %}
+<body style="background-color: #fffaf0;">
+<div class="admission-content">
+  <div class="admission-form-box">
+    <h2 class="text-center mb-4" style="color: #800000;">Admission Form</h2>
+
+    <!-- Tabs -->
+    <ul class="nav nav-pills mb-4" id="admissionTab" role="tablist" style="gap: 10px;">
+      <li class="nav-item">
+        <a class="nav-link active py-2 px-3" id="student-tab" data-bs-toggle="pill" href="#student-info" role="tab">Student Info</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link py-2 px-3" id="class-tab" data-bs-toggle="pill" href="#class-info" role="tab">Class Info</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link py-2 px-3" id="fee-tab" data-bs-toggle="pill" href="#fee-info" role="tab">Fee Details</a>
+      </li>
+    </ul>
+
+    <!-- Form -->
+    <form method="POST" enctype="multipart/form-data">
+      {{ form.hidden_tag() }}
+
+      <div class="tab-content">
+        <!-- Student Info -->
+        <div class="tab-pane fade show active" id="student-info" role="tabpanel">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.student_name.label.text }}</label>
+              {{ form.student_name(class="form-control", placeholder="Enter your full name") }}
+              {% for error in form.student_name.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.email.label.text }}</label>
+              {{ form.email(class="form-control", placeholder="Enter your email") }}
+              {% for error in form.email.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.dob.label.text }}</label>
+              {{ form.dob(class="form-control", type="date") }}
+              {% for error in form.dob.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.contact.label.text }}</label>
+              {{ form.contact(class="form-control", placeholder="Enter your contact number") }}
+              {% for error in form.contact.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.username.label.text }}</label>
+              {{ form.username(class="form-control", placeholder="Enter your username") }}
+              {% for error in form.username.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.password.label.text }}</label>
+              {{ form.password(class="form-control", placeholder="Enter your password") }}
+              {% for error in form.password.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.photo.label.text }}</label>
+              {{ form.photo(class="form-control") }}
+              {% for error in form.photo.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.signature.label.text }}</label>
+              {{ form.signature(class="form-control") }}
+              {% for error in form.signature.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="text-center mt-3">
+            <button type="button" class="btn btn-next px-4" id="nextToClass">Next</button>
+            <p class="mt-3 text-muted">
+              Already enrolled? <a href="{{ url_for('routes_bp.student_login') }}">Login here</a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Class Info -->
+        <div class="tab-pane fade" id="class-info" role="tabpanel">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.style_id.label.text }}</label>
+              {{ form.style_id(class="form-select", id="styleSelect") }}
+              {% for error in form.style_id.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.level.label.text }}</label>
+              {{ form.level(class="form-select") }}
+              {% for error in form.level.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.day.label.text }}</label>
+              {{ form.day(class="form-select") }}
+              {% for error in form.day.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.time.label.text }}</label>
+              {{ form.time(class="form-select") }}
+              {% for error in form.time.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">{{ form.schedule.label.text }}</label>
+              {{ form.schedule(class="form-select") }}
+              {% for error in form.schedule.errors %}
+                <small class="text-danger">{{ error }}</small>
+              {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3" id="instructorContainer">
+              <label class="form-label fw-bold">{{ form.instructor_id.label.text }}</label>
+              <p class="text-muted">Please select a dance style</p>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">{{ form.description.label.text }}</label>
+            {{ form.description(class="form-control", id="description") }}
+          </div>
+
+          <div class="text-center mt-3">
+            <button type="button" class="btn btn-next px-4" id="nextToFee">Next</button>
+          </div>
+        </div>
+
+        <!-- Fee Info -->
+        <div class="tab-pane fade" id="fee-info" role="tabpanel">
+          <div class="row">
+            <div class="col-md-6 mb-3 ms-md-3">
+              <h5 class="fw-bold mt-4 mb-4" style="color:darkred;">Student Details</h5>
+              <p><span class="summary-label">Name:</span> <span class="summary-value" id="summary-name">--</span></p>
+              <p><span class="summary-label">Dance Style:</span> <span class="summary-value" id="summary-style">--</span></p>
+              <p><span class="summary-label">Contact:</span> <span class="summary-value" id="summary-contact">--</span></p>
+              <p><span class="summary-label">Fee:</span> ₹<span class="summary-value" id="fee-display">--</span></p>
+              {{ form.fee(type="hidden", id="fee-field") }}
+              <p><span class="summary-label">Payment Method:</span> 
+                {{ form.payment_method(class="form-select w-100") }}
+              </p>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold">{{ form.amount_paid.label.text }}</label>
+                {{ form.amount_paid(class="form-control", placeholder="Enter amount you want to pay now") }}
+                {% for error in form.amount_paid.errors %}
+                  <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="col-md-5 mb-3 text-center ms-md-3">
+              <h5 class="fw-bold mt-4 mb-4" style="color: darkred;">Scan to Pay</h5>
+              <img src="{{ url_for('static', filename='image/qr-code.png') }}" alt="QR Code" class="img-fluid" style="max-width: 150px;">
+              <p class="text-muted mt-2">Scan using any UPI app to pay</p>
+            </div>
+          </div>
+
+          <div class="text-center mt-3">
+            <button type="submit" class="btn btn-join">Join Class</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<script>
+  document.getElementById('nextToClass').addEventListener('click', function () {
+    new bootstrap.Tab(document.querySelector('#class-tab')).show();
+  });
+
+  document.getElementById('nextToFee').addEventListener('click', function () {
+    new bootstrap.Tab(document.querySelector('#fee-tab')).show();
+    document.getElementById("summary-name").textContent = document.querySelector("#student-info input[name='student_name']").value || '--';
+    document.getElementById("summary-contact").textContent = document.querySelector("#student-info input[name='contact']").value || '--';
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const styleSelect = document.getElementById("styleSelect");
+    const feeDisplay = document.getElementById("fee-display");
+    const feeField = document.getElementById("fee-field");
+    const instructorContainer = document.getElementById("instructorContainer");
+    const styleDisplay = document.getElementById("summary-style");
+
+    styleSelect.addEventListener("change", function () {
+      const styleId = this.value;
+      const styleText = this.options[this.selectedIndex].text;
+      styleDisplay.textContent = styleText;
+
+      if (styleId) {
+        fetch(`/get_fee/${styleId}`)
+          .then(res => res.json())
+          .then(data => {
+            feeDisplay.textContent = data.fee || "--";
+            feeField.value = data.fee || "";
+          });
+
+        fetch(`/get_instructors/${styleId}`)
+    .then(res => res.json())
+    .then(data => {
+        const instructors = data.instructors;
+        if (instructors.length === 1) {
+            instructorContainer.innerHTML = `
+                <label class="form-label fw-bold">Instructor</label>
+                <input type="text" class="form-control" value="${instructors[0].name}" readonly>
+                <input type="hidden" name="instructor_id" value="${instructors[0].id}">
+            `;
+        } else if (instructors.length > 1) {
+            let dropdown = `
+                <label class="form-label fw-bold">Instructor</label>
+                <select class="form-select" name="instructor_id" required>
+                    <option value="">-- Select Instructor --</option>
+            `;
+            instructors.forEach(inst => {
+                dropdown += `<option value="${inst.id}">${inst.name}</option>`;
+            });
+            dropdown += `</select>`;
+            instructorContainer.innerHTML = dropdown;
+        } else {
+            instructorContainer.innerHTML = `<p class="text-danger">No instructor found for this style.</p>`;
+        }
+    });
+
+      } else {
+        feeDisplay.textContent = "--";
+        feeField.value = "";
+        instructorContainer.innerHTML = `<p class="text-muted">Please select a dance style first</p>`;
+      }
+    });
+  });
+  
+  document.querySelector("form").addEventListener("submit", function (e) {
+    const totalFee = parseFloat(document.getElementById("fee-field").value) || 0;
+    const amountPaid = parseFloat(document.querySelector("input[name='amount_paid']").value) || 0;
+
+    if (amountPaid > totalFee) {
+      e.preventDefault();
+      alert("Amount paid cannot be more than total fee.");
+    }
+  });
+</script>
+
+{% endblock %}

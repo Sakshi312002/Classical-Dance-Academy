@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% block title %}Add Instructor | RhythmWave{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #fffaf0;
+  }
+
+  .add-instructor-form {
+    background-color: #fffaf0;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 60px;
+    margin-bottom: 80px;
+    max-width: 700px;
+  }
+
+  .form-heading {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #800000;
+    font-family: 'Cinzel Decorative', cursive;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #800000;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #800000;
+  }
+
+  .form-control {
+    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid #ccc;
+  }
+
+  .form-select {
+    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid #ccc;
+  }
+
+  .form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  .btn-submit {
+    background-color: #800000;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    width: 160px;
+  }
+
+  .btn-submit:hover {
+    background-color: #a52a2a;
+  }
+
+  .btn-cancel {
+    background-color: #800000;
+    color: white !important;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    width: 140px;
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+    }
+
+   .btn-cancel:hover {
+    background-color: #a52a2a;
+    color: white !important;
+}
+
+
+  @media (max-width: 768px) {
+    .add-instructor-form {
+      padding: 20px 15px;
+    }
+
+    .form-heading {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<div class="container d-flex justify-content-center">
+  <div class="add-instructor-form col-md-10">
+    <h2 class="form-heading">Add Instructor</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {{ form.hidden_tag() }}
+
+      <div class="row">
+        <div class="mb-3 col-md-6">
+          {{ form.name.label(class="form-label") }}
+          {{ form.name(class="form-control", placeholder="Enter instructor's name") }}
+          {% for error in form.name.errors %}
+            <div class="text-danger">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3 col-md-6">
+          {{ form.specialization.label(class="form-label") }}
+          {{ form.specialization(class="form-control", placeholder="e.g., Bharatnatyam, kathak etc.") }}
+          {% for error in form.specialization.errors %}
+            <div class="text-danger">{{ error }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-6">
+          {{ form.style_id.label(class="form-label") }}
+          {{ form.style_id(class="form-select") }}
+          {% for error in form.style_id.errors %}
+            <div class="text-danger">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3 col-md-6">
+          {{ form.contact.label(class="form-label") }}
+          {{ form.contact(class="form-control", placeholder="Enter contact number") }}
+          {% for error in form.contact.errors %}
+            <div class="text-danger">{{ error }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control", rows="3", placeholder="Experience, certifications, growth, etc.") }}
+        {% for error in form.description.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.photo.label(class="form-label") }}
+        {{ form.photo(class="form-control") }}
+        {% for error in form.photo.errors %}
+          <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="btn-submit">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('routes_bp.superadmin_dashboard') }}" class="btn btn-cancel">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

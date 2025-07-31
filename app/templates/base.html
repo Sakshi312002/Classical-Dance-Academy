@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RhythmWave</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=1.2">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Open+Sans&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    
+    body {
+      background-color: #fffaf0;
+    }
+    .custom-alert {
+      background-color: #fffaf0;
+      border-left: 1px solid;
+      padding: 15px;
+      margin: 20px auto;
+      width: 50%;
+      max-width: 1000px;
+      font-weight: 500;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .alert-success {
+      border-color: #28a745;
+      color: #155724;
+    }
+
+    .alert-danger {
+      border-color: #dc3545;
+      color: #721c24;
+    }
+    .alert-warning {
+      border-color: #ffc107;
+      color: #856404;
+    }
+    .alert-info {
+      border-color: #17a2b8;
+      color: #0c5460;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">RhythmWave</div>
+      <input type="checkbox" id="toggle-menu" />
+      <label for="toggle-menu" class="menu-icon">&#9776;</label>
+
+      <ul class="nav-links">
+        {% if session.get('user_type') == 'admin' and request.path == '/admindashboard' %}
+          <li><a href="{{ url_for('routes_bp.logout') }}">Logout</a></li>
+
+        {% elif session.get('user_type') == 'admin' and (
+            'manage_student' in request.path or 
+            'edit_student' in request.path or 
+            'fee_details' in request.path or 
+            'view_receipt' in request.path or 
+            'manage_class' in request.path or
+            'edit_class' in request.path or 
+            'manage_style' in request.path or
+            'edit_style' in request.path or
+            'add_style' in request.path or
+            'view_feedback' in request.path) %}
+          <li><a href="{{ url_for('routes_bp.admin_dashboard') }}">Back to Dashboard</a></li>
+
+        {% elif session.get('user_type') == 'superadmin' and request.path == '/superadmin_dashboard' %}
+          <li><a href="{{ url_for('routes_bp.logout') }}">Logout</a></li>
+        
+        {% elif session.get('user_type') == 'superadmin' and (
+                  'add_admin' in request.path or 
+                  'admin_list' in request.path or 
+                  'view_admin' in request.path or 
+                  'edit_admin' in request.path or 
+                  'audit_logs' in request.path or 
+                  'add_instructor' in request.path)
+        %}
+          <li><a href="{{ url_for('routes_bp.superadmin_dashboard') }}">Back to Dashboard</a></li>
+
+        {% elif session.get('user_type') == 'student' and request.path.startswith('/student_profile') %}
+          <li><a href="{{ url_for('routes_bp.logout') }}">Logout</a></li>
+
+        {% elif session.get('user_type') == 'student' and '/studentid_card' in request.path %}
+          <li><a href="{{ url_for('routes_bp.logout') }}">Logout</a></li>
+          
+        {% elif request.path.startswith('/reset_password') %}
+        {% if from_user == 'student' %}
+          <li><a href="{{ url_for('routes_bp.student_login') }}">Back to Student Login</a></li>
+        {% else %}
+          <li><a href="{{ url_for('routes_bp.admin_login') }}">Back to Admin Login</a></li>
+        {% endif %}
+
+        {% else %}
+          <li><a href="{{ url_for('routes_bp.home') }}">Home</a></li>
+          <li><a href="{{ url_for('routes_bp.about') }}">About Us</a></li>
+          <li><a href="{{ url_for('routes_bp.dance_style') }}">Dance Styles</a></li>
+          <li><a href="{{ url_for('routes_bp.join_class') }}">Join Class</a></li>
+          <li><a href="{{ url_for('routes_bp.instructor') }}">Instructors</a></li>
+          <li><a href="{{ url_for('routes_bp.admin_login') }}">Admin</a></li>
+          <li><a href="{{ url_for('routes_bp.contact') }}">Contact Us</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container">
+        {% for category, message in messages %}
+          <div class="alert custom-alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+{% if not request.path.startswith('/student_profile') 
+   and not request.path.startswith('/studentid_card') 
+   and not request.path.startswith('/view_admin') %}
+   
+<footer class="site-footer mt-2">
+  <div class="footer-container">
+
+    <div class="footer-col footer-logo-col">
+      <div class="logo">RhythmWave</div>
+      <p class="tagline">Embrace the rhythm, express your soul.</p>
+      <h5>Class Timings:</h5>
+      <p>Monday to Saturday : 7 AM – 7 PM</p>
+    </div>
+
+    <div class="footer-col footer-links-col">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="{{ url_for('routes_bp.home') }}">Home</a></li>
+        <li><a href="{{ url_for('routes_bp.about') }}">About Us</a></li>
+        <li><a href="{{ url_for('routes_bp.dance_style') }}">Dance Styles</a></li>
+        <li><a href="{{ url_for('routes_bp.join_class') }}">Join Class</a></li>
+        <li><a href="{{ url_for('routes_bp.student_login') }}">Student Login</a></li>
+        <li><a href="{{ url_for('routes_bp.admin_login') }}">Admin</a></li>
+        <li><a href="{{ url_for('routes_bp.contact') }}">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-style-col">
+      <h4>Dance Styles</h4>
+      <ul>
+        <li>Bharatanatyam</li>
+        <li>Kathak</li>
+        <li>Kuchipudi</li>
+        <li>Odissi</li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact-col">
+      <h4>Contact Us</h4>
+      <p><i class="bi bi-geo-alt-fill"></i> Near ST Stand, Rankala, Kolhapur.</p>
+      <p><i class="bi bi-telephone-fill"></i> +91 9172961278</p>
+      <p><i class="bi bi-envelope-fill"></i> rhythmwave25@gmail.com.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom text-center mt-4 pt-3">
+    <p>&copy; 2025 RhythmWave Dance Academy.</p>
+  </div>
+</footer>
+
+{% endif %}
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
+

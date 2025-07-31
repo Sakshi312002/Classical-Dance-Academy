@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #fffaf0;
+    
+  }
+
+  .edit-form {
+    width: 100%;
+    max-width: 800px;
+    background-color: #fdf6f0;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin: 40px auto 60px auto;
+  }
+
+  .form-heading {
+    text-align: center;
+    font-size: 30px;
+    color: #800000;
+    font-family: 'Cinzel Decorative', cursive;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #800000;
+  }
+
+  .form-label {
+    font-weight: bold;
+    color: #800000;
+  }
+
+  .form-control {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  .form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .btn-update {
+    background-color: #800000;
+    color: white !important;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    width: 140px;
+  }
+
+  .btn-update:hover {
+    background-color: #a52a2a;
+  }
+
+  .btn-cancel {
+    background-color: #8B0000;
+    color: white !important;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    width: 140px;
+  }
+
+  .btn-cancel:hover {
+    background-color: #a00000;
+  }
+
+  @media (max-width: 768px) {
+    .form-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .edit-form {
+      width: 90%;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="edit-form">
+    <h2 class="form-heading">Edit Dance Class</h2>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+
+      <div class="row">
+        {% for field in form if field.name != 'submit' and field.name != 'csrf_token' %}
+          <div class="col-md-6 mb-3">
+            <label for="{{ field.id }}" class="form-label">{{ field.label.text }}</label>
+            {{ field(class="form-control") }}
+            {% for error in field.errors %}
+              <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="form-buttons">
+        {{ form.submit(class="btn btn-update", value="Update") }}
+        <a href="{{ url_for('routes_bp.view_classes') }}">
+          <button type="button" class="btn btn-cancel">Cancel</button>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

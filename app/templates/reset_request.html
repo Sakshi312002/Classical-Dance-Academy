@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+{% set from_user = from_user or 'admin' %}
+
+<body style="background-color: #fffaf0;">
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-6 col-lg-4 p-4 shadow rounded" style="background-color: #fffaf0;">
+        
+        <h3 class="text-center mb-4" style="color: #800000; font-family: 'Cinzel Decorative', cursive;">
+            Request Password Reset
+        </h3>
+        
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                <label class="form-label" style="font-weight: bold; color: #800000;">
+                    {{ form.email.label.text }}
+                </label>
+                {{ form.email(class="form-control", placeholder="Enter your email") }}
+            </div>
+
+            <div class="text-center mt-4">
+                {{ form.submit(class="btn", style="background-color: #800000; color: white; font-weight: bold; padding: 10px 25px;") }}
+            </div>
+        </form>
+        
+    </div>
+</div>
+
+{% endblock %}

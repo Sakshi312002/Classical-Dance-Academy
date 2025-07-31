@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #fffaf0;
+        
+    }
+
+    .feedback-heading {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #8B0000;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .feedback-top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .feedback-count {
+        color: #5c4033;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+
+    .search-box {
+        display: flex;
+        gap: 5px;
+    }
+
+    .card {
+        border-radius: 12px;
+        border: none;
+        background-color: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-title {
+        color: #8B0000;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .card-subtitle {
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 1rem;
+    }
+
+    .card-text {
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    .card-footer {
+        background-color: transparent;
+        border-top: 1px solid #eee;
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+   @media (max-width: 576px) {
+    .feedback-top-bar {
+        flex-direction: column;
+        align-items: stretch; 
+        gap: 10px;
+    }
+
+    .search-box {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 50%;
+    }
+}
+    
+</style>
+
+<div class="container py-5">
+    <h2 class="feedback-heading">Student Feedback</h2>
+
+    <div class="feedback-top-bar">
+        <div class="feedback-count">
+            {{ feedbacks|length }} Students have submitted feedback
+        </div>
+
+        <form class="search-box" onsubmit="return false;">
+            <input class="form-control form-control-sm" type="search" placeholder="Search by email" id="searchInput">
+            <button class="btn btn-sm btn-success" type="button" onclick="filterFeedback()">Search</button>
+        </form>
+    </div>
+
+    <div class="row" id="feedbackList">
+        {% for fb in feedbacks %}
+        <div class="col-sm-12 col-md-6 col-lg-4 mb-4 feedback-card">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ fb.name }}</h5>
+                    <h6 class="card-subtitle email-text">{{ fb.email }}</h6>
+                    <p class="card-text">{{ fb.message }}</p>
+                </div>
+                <div class="card-footer text-end">
+                    Submitted on {{ fb.created_at.strftime('%d %b %Y') }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function filterFeedback() {
+    var input = document.getElementById("searchInput").value.toLowerCase();
+    var cards = document.querySelectorAll(".feedback-card");
+
+    cards.forEach(function(card) {
+        var email = card.querySelector(".email-text").textContent.toLowerCase();
+        card.style.display = email.includes(input) ? "" : "none";
+    });
+}
+</script>
+
+{% endblock %}

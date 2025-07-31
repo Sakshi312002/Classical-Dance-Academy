@@ -1,0 +1,672 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+
+<!-- Home Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to RhythmWave</h1>
+        <p>Every great journey begins with a single step — take yours through classical dance.</p>
+    </div>
+</section>
+
+<!-- Chatbot Icon Button -->
+<button id="chatbot-icon" title="Ask something">
+  <i class="bi bi-info-circle-fill"></i>
+</button>
+
+<!-- Chatbox -->
+<div id="chatbox" class="chatbox">
+  <div class="chat-header">
+    <span>Ask RhythmWave</span>
+    <button onclick="toggleChatbox()">×</button>
+  </div>
+  <div id="chat-messages" class="chat-messages"></div>
+  <form id="chat-form">
+    <input type="text" id="chat-input" placeholder="Ask about classes, fees, timings..."  autocomplete="off"  required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="text-center mb-5" data-aos="fade-down">
+      <h1 class="heading" style="color: #800000; font-weight: 500; font-family: 'Cinzel Decorative', cursive; font-size: 2.5rem;"> About Us</h1>
+  </div>
+
+  <div class="container">
+    <div class="about-left" data-aos="fade-right">
+      <div class="image-wrapper">
+        <img src="{{ url_for('static', filename='image/a1.jpg') }}" class="main-img" alt="Main Image">
+        <img src="{{ url_for('static', filename='image/a2.jpg') }}" class="overlay-img" alt="Overlay Image">
+      </div>
+    </div>
+
+    <div class="about-right" data-aos="fade-left">
+        <h2 class="main-heading">Celebrating the Grace of<br> Indian Classical Dance</h2>
+        
+        <p class="about-text">
+            Welcome to our dance academy, where every movement tells a story, and every rhythm connects you to centuries of Indian tradition. 
+            We are dedicated to preserving and promoting the timeless beauty of Indian classical dance forms like Bharatanatyam, Kathak, Odissi, Kuchipudi and more.
+        </p>
+
+        <p class="about-text">
+            Our experienced instructors blend discipline with devotion, guiding each student through the nuances of expression, posture, and rhythm. 
+            Whether you're a beginner or an experienced dancer, our academy is a space to grow, connect with culture, and celebrate the art of Natya.
+        </p>
+
+        <a href="{{ url_for('routes_bp.about') }}" class="about-btn">About Us</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Style Section -->
+
+<section id="classical-essence" class="styles-section">
+<div class="text-center mb-5" data-aos="fade-down">
+      <h1 class="heading" style="color: #800000; font-weight: 500; font-family: 'Cinzel Decorative', cursive; font-size: 2.5rem;"> The Beauty of Indian Classical Dance </h1>
+  </div>  
+  <div class="loop-scroll-container">
+    <div class="loop-scroll-track">
+      {% for image in classical_images %}
+        <div class="loop-image {% if loop.index is even %}lower{% else %}upper{% endif %}">
+          <img src="{{ url_for('static', filename='image/' ~ image) }}" alt="Image {{ loop.index }}">
+        </div>
+      {% endfor %}
+      {% for image in classical_images %}
+        <div class="loop-image {% if loop.index is even %}lower{% else %}upper{% endif %}">
+          <img src="{{ url_for('static', filename='image/' ~ image) }}" alt="Repeat {{ loop.index }}">
+        </div>
+      {% endfor %}
+      
+    </div>
+    <div class="styles-description" data-aos="fade-up">
+    <p class="style-paragraph">
+      Each movement, each rhythm, and every gesture in Indian classical dance is a vibrant echo of our cultural heritage.  
+      The elegance of Bharatanatyam, the grace of Odissi, the fluidity of Kuchipudi, and the poise of Kathak — 
+      together they form a living, breathing tapestry of storytelling through art.  
+      Let these mesmerizing visuals pull you into a world where expressions speak louder than words,  
+      and tradition flows through every step. Dive into the soul of India’s ancient dance legacy.
+    </p>
+    <a href="{{ url_for('routes_bp.dance_style') }}" class="explore-btn">Explore Styles</a>
+  </div>
+
+  </div>
+</section>
+
+
+<!-- Admission Section -->
+
+<section id="admission-section" class="admission-section">
+  <div class="text-center mb-5">
+    <h1 class="heading">Join Our Dance Classes</h1>
+  </div>
+
+  <div class="admission-container">
+    <div class="admission-left">
+      <h2 class="admission-subheading">Admissions Open for New Students</h2>
+      <p class="admission-text">
+        Discover the grace, rhythm, and spiritual depth of Indian classical dance.  
+        Each step you take opens the door to centuries of tradition and timeless artistry.  
+        Whether you're entirely new to dance or finally ready to begin your long-awaited journey,  
+        our expert-led training will nurture your growth with discipline, care, and cultural connection.
+      </p>
+      <p class="admission-text">
+        Admission is open for Bharatanatyam, Kathak, Odissi & Kuchipudi styles.
+        Let your rhythm find its voice with us.
+      </p>
+      <a href="{{ url_for('routes_bp.join_class') }}" class="join-btn">Join Now</a>
+    </div>
+
+    <div class="admission-right">
+      <img src="{{ url_for('static', filename='image/n1.jpg') }}" alt="Nataraja Image">
+    </div>
+  </div>
+</section>
+ 
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+<div class="contact-heading-wrapper">
+  <h1 class="contact-page-heading" data-aos="fade-down">Contact Us</h1>
+</div>
+
+  <div class="contact-flex">
+    <div class="contact-image" data-aos="fade-right">
+      <img src="{{ url_for('static', filename='image/namste.jpg') }}" alt="Namaste Image">
+    </div>
+
+    <div class="contact-content" data-aos="fade-left">
+      <h2 class="contact-heading">Our Team Is Always Here to Guide Your Dance Journey</h2>
+      <p class="contact-text">
+        From your first step to the final performance, our experienced instructors are here to support, inspire, and uplift you. Whether you need help with technique, timing, or simply building confidence, we’re just a call or message away. Your growth is our commitment.
+      </p>
+      <a href="{{ url_for('routes_bp.contact') }}" class="contact-btn">Contact Now</a>
+    </div>
+  </div>
+</section>
+
+
+<style>
+
+ /* Chatbot */
+
+  #chatbot-icon {
+    position: fixed;
+    bottom: 60px;
+    right: 20px;
+    background-color: #a00000;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 12px 15px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  }
+
+  .chatbox {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    max-height: 500px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+
+  .chat-header {
+    background-color: #a00000;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 10px 10px;
+    overflow-y: auto;
+    font-size: 14px;
+    height: 350px;
+  }
+
+  #chat-form {
+    display: flex;
+    border-top: 1px solid #ccc;
+  }
+
+  #chat-input {
+    flex: 1;
+    border: none;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  #chat-form button {
+    background-color: #a00000;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+  }
+
+  
+ /* About */ 
+
+.about-section {
+  padding: 40px 20px;
+  background: url('../static/image/bg-lines.png') no-repeat center center;
+  background-size: cover;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+.about-left, .about-right {
+  flex: 1 1 48%;
+  padding-left: 40px;
+}
+
+.image-wrapper {
+  position: relative;
+  max-width: 100%;
+}
+
+.main-img {
+  width: 70%;
+  border-radius: 30px;
+  border: 6px solid #ffffff;
+  left: -30px;
+}
+
+.overlay-img {
+  position: absolute;
+  width: 50%;
+  bottom: -30px;
+  right: -30px;
+  border-radius: 30px;
+  border: 6px solid #ffffff;
+}
+
+
+.main-heading {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.3;
+  
+}
+
+.about-text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.about-btn {
+  display: inline-block;
+  background-color: #a00000;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.about-btn:hover {
+    background-color: #a00000;
+}
+
+@media (max-width: 768px) {
+    .about-right {
+      margin-top: 30px; 
+    }
+  }
+ 
+  
+ /* Style Section */
+
+.styles-section .heading {
+  margin-top: 30px;
+  margin-bottom: 60px; 
+}
+
+.styles-section {
+  padding: 60px 20px 20px;
+  background-color: #f8e4d6;
+  text-align: center;
+}
+
+
+.loop-scroll-container {
+  overflow: hidden;
+  max-width: 1200px;     
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  margin-bottom: 60px;
+}
+
+.loop-scroll-track {
+  display: flex;
+  animation: scroll-loop 30s linear infinite;
+    width: calc(280px * 16 + 30px * 16); 
+
+}
+
+.loop-image {
+  flex: 0 0 auto;
+  width: 280px;           
+  margin: 0 15px;         
+  position: relative;
+}
+
+.loop-image img {
+  width: 100%;
+  height: 260px;         
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Zig-Zag effect */
+.loop-image.upper {
+  top: -20px;
+}
+
+.loop-image.lower {
+  top: 20px;
+}
+
+@keyframes scroll-loop {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+.styles-description {
+  text-align: center;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+  margin-bottom: 30px;
+  margin-top: 80px;
+  
+}
+
+.style-paragraph {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 500;
+  
+}
+
+.explore-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: #a00000;
+  color: white;
+  font-weight: 600;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  margin-bottom: 0px;
+}
+
+.explore-btn:hover {
+  background-color: #800000;
+}
+
+
+ /* Admission Section */
+
+.admission-section {
+  background-color: #fffaf0;
+  padding: 40px 20px 40px;
+  text-align: center;
+  margin-bottom: 0px;
+}
+
+.admission-section .heading {
+  color: #800000;
+  font-weight: 500;
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 2.5rem;
+  margin-top: 0;            
+  margin-bottom: 60px;  
+}
+
+.admission-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+.admission-left {
+  flex: 1 1 50%;
+  text-align: left;
+}
+
+.admission-subheading {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #333;;
+}
+
+.admission-text {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #333;
+
+}
+
+.join-btn {
+  display: inline-block;
+  background-color: #a00000;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.join-btn:hover {
+  background-color: #800000;
+}
+
+.admission-right {
+  flex: 1 1 45%;
+  text-align: center;
+}
+
+.admission-right img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+  .admission-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .admission-left {
+    text-align: center;
+  }
+}
+
+ /* Contact Section */
+
+.contact-section {
+  background-color: #f8e4d6;
+  padding: 40px 20px;
+  min-height: 100vh;
+  margin-top: 85px;           
+ 
+}
+
+.contact-heading-wrapper {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.contact-page-heading {
+  font-size: 2.5rem;
+  font-family: 'Cinzel Decorative', cursive;
+  color: #800000;
+  margin: 10px 0 20px;
+}
+
+
+.contact-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 40px auto 0;;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 0 20px;
+  padding-top: 50px;
+}
+
+.contact-image {
+  flex: 1 1 45%;
+  text-align: center;
+}
+
+.contact-image img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact-content {
+  flex: 1 1 50%;
+  text-align: left;
+  background-color: transparent;
+}
+
+.contact-heading {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.contact-text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.contact-btn {
+  display: inline-block;
+  background-color: #a00000;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.contact-btn:hover {
+  background-color: #800000;
+}
+
+@media (max-width: 768px) {
+  .contact-flex {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-content {
+    text-align: center;
+  }
+  .contact-btn {
+    display: block;
+    background-color: #a00000;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    width: fit-content;
+    margin: 10px auto 0; 
+}
+
+}
+
+
+</style>
+
+<script>
+
+  function toggleChatbox() {
+    const box = document.getElementById('chatbox');
+    if (box) {
+      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+      box.style.flexDirection = 'column';
+    }
+  }
+  
+document.addEventListener("DOMContentLoaded", function () {
+  const chatForm = document.getElementById('chat-form');
+  if (chatForm) {
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      if (message) {
+        addMessage("You", message);
+        getBotReply(message);
+        input.value = '';
+      }
+    });
+  }
+
+  function addMessage(sender, text) {
+    const chat = document.getElementById('chat-messages');
+    if (chat) {
+      const msg = document.createElement('div');
+      msg.innerHTML = `<strong>${sender}:</strong> ${text}`;
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  }
+
+  function getBotReply(userMsg) {
+    const msg = userMsg.toLowerCase();
+    let reply = "I'm sorry, I didn't understand. Please ask about fees, timings, classes, etc.";
+
+    if (msg.includes("fee") || msg.includes("fees") || msg.includes("cost") || msg.includes("charge")) {
+        reply = "Fees vary by style. Bharatanatyam: ₹1200/month, Kathak: ₹1000/month, Odissi: ₹1000/month, Kuchipudi: ₹1300/month."
+    } else if (msg.includes("timing") || msg.includes("time") || msg.includes("schedule") || msg.includes("when")) {
+        reply = "Our classes run from 7 AM to 7 PM, Monday to Saturday."
+    } else if (msg.includes("batch") || msg.includes("class") || msg.includes("group")) {
+        reply = "We have beginner and advanced batches in the morning, afternoon, and evening."
+    } else if (msg.includes("location") || msg.includes("where") || msg.includes("place")) {
+        reply = "We are located near ST Stand Rankala, Kolhapur."
+    } else if (msg.includes("style") || msg.includes("dance")) {
+        reply = "We offer Bharatanatyam, Kathak, Odissi, and Kuchipudi styles."
+    }
+
+    setTimeout(() => addMessage("Bot", reply), 500);
+  }
+
+  const chatbotIcon = document.getElementById('chatbot-icon');
+  if (chatbotIcon) {
+    chatbotIcon.addEventListener('click', toggleChatbox);
+  }
+});
+
+
+AOS.init({duration: 1000, once: true});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section>
+ <h1 class="contact-page-heading">Contact Us</h1>
+
+<div class="contact-content">
+    <div class="contact-left">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p><strong>Email:</strong> rhythmwave25@gmail.com.</p>
+            <p><strong>Phone:</strong> +91-9172961278.</p>
+            <p><strong>Address:</strong> RhythmWave Classical Dance Academy, Near ST Stand, Rankala, Kolhapur.</p>
+        </div>
+
+        <div class="contact-map">
+            <h2>Visit Us</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.331963330586!2d74.242361!3d16.719667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc1000000000001%3A0x0000000000000000!2sKolhapur%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2sin!4v1613472393749!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <div class="contact-form">
+        <h2 class="form-heading">Send Us Your Message</h2>
+
+        <form method="POST" action="{{ url_for('routes_bp.contact') }}">
+            {{ form.hidden_tag() }}
+
+            <label for="name">Full Name</label>
+            {{ form.name(class="form-control") }}
+            {% for error in form.name.errors %}
+            <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+
+            <label for="email">Email Address</label>
+            {{ form.email(class="form-control") }}
+            {% for error in form.email.errors %}
+            <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+
+            <label for="message">Your Message</label>
+            {{ form.message(class="form-control", rows="3") }}
+            {% for error in form.message.errors %}
+            <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+
+             <button type="submit" class="btn-custom">Send Message</button>
+        </form>
+
+    </div>
+</div>
+    
+</section>
+{% endblock %}

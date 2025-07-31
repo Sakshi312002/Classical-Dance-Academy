@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+   
+    .receipt-card {
+        max-width: 750px;
+        margin: auto;
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 10px;
+        border: 2px solid #8B0000;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .receipt-header {
+        text-align: center;
+        border-bottom: 2px solid #8B0000;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+    }
+
+    .receipt-header h2 {
+        color: #8B0000;
+        font-weight: bold;
+    }
+
+    .info-row {
+        margin-bottom: 10px;
+    }
+
+    .info-row strong {
+        width: 150px;
+        display: inline-block;
+        color: #333;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .highlight {
+        font-weight: bold;
+        color: #8B0000;
+    }
+
+    .thank-you {
+        text-align: center;
+        font-style: italic;
+        color: #555;
+        margin-top: 20px;
+    }
+
+    .btn-download {
+        background-color: #8B0000;
+        color: white;
+    }
+
+    .btn-download:hover {
+        background-color: #a30000;
+        color: white;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="receipt-card">
+        <div class="receipt-header">
+            <h2>Dance Class Fee Receipt</h2>
+            <div class="d-flex justify-content-between mb-2">
+                <p class="text-muted mb-0">{{ receipt_no }}</p>
+                <p class="text-muted mb-0">Date: {{ current_date }}</p>
+            </div>
+        </div>
+<div class="d-flex justify-content-center">
+    <div>
+        <div class="info-row"><strong>Name:</strong> {{ student.student_name }}</div>
+        <div class="info-row"><strong>Contact:</strong> {{ student.contact }}</div>
+        <div class="info-row"><strong>Email:</strong> {{ student.email }}</div>
+        <div class="info-row"><strong>Dance Style:</strong> {{ student.style.name if student.style else 'N/A' }}</div>
+        <div class="info-row"><strong>Level:</strong> {{ student.level }}</div>
+    </div>
+</div>
+
+        <hr>
+
+        <h5 class="mt-4 mb-3">Payment Details</h5>
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th>Total Fee</th>
+                    <td class="highlight">₹{{ student.fee }}</td>
+                </tr>
+                <tr>
+                    <th>Amount Paid</th>
+                    <td class="highlight">₹{{ student.amount_paid }}</td>
+                </tr>
+                <tr>
+                    <th>Remaining Fee</th>
+                    <td class="highlight">₹{{ student.fee - student.amount_paid }}</td>
+                </tr>
+                <tr>
+                    <th>Payment Method</th>
+                    <td>{{ student.payment_method or 'N/A' }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('routes_bp.download_receipt', student_id=student.id) }}" class="btn btn-download">
+                <i class="bi bi-download me-1"></i> Download PDF
+            </a>
+        </div>
+
+        <p class="thank-you">Thank you for being part of our dance family!</p>
+    </div>
+</div>
+{% endblock %}

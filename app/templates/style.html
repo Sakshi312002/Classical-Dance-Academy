@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dance Styles | RhythmWave
+{% endblock %}
+
+{% block content %}
+
+<section>
+    <h1 class="style-page-heading">Explore Classical Dance Styles</h1>
+
+    <div class="dance-styles">
+        <div class="container">
+            <div class="styles-grid">
+                {% for style in styles %}
+                <div class="style-card">
+                    <img src="{{ url_for('static', filename='image/' ~ style.image_filename) }}" alt="{{ style.name }}">
+                    <h3>{{ style.name }}</h3>
+                    <p>{{ style.description }}</p>
+                    <p class="style-fee"><strong>Fee:</strong> ₹{{ style.fee }} Monthly</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% set show_nav_links = False %}  
+
+
+{% block content %}
+<style>
+    .btn:hover {
+        background-color: #a52a2a !important;
+    }
+
+    @media (max-width: 768px) {
+        .login-card {
+            width: 90% !important;
+        }
+    }
+</style>
+<div class="login-wrapper" style="background-color: #fffaf0; min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px;">
+    <div class="login-card" style="background-color: #fdf6f0; padding: 30px 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 400px; width: 100%;">
+        <h2 class="form-heading" style="text-align: center; font-size: 30px; color: #800000; font-family: 'Cinzel Decorative', cursive; margin-bottom: 20px;">Student Login</h2>
+        
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                <label class="form-label" style="color: #800000; font-weight: bold;">{{ form.username.label.text }}</label>
+                {{ form.username(class="form-control", placeholder="Enter Username", style="border-radius: 5px;") }}
+                {% for error in form.username.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" style="color: #800000; font-weight: bold;">{{ form.password.label.text }}</label>
+                {{ form.password(class="form-control", placeholder="Enter Password", style="border-radius: 5px;") }}
+                {% for error in form.password.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-4">
+                {{ form.submit(class="btn", style="background-color: #800000; color: white; padding: 10px 20px; border: none; border-radius: 5px; font-weight: bold; transition: background 0.3s ease;") }}
+            </div>
+            <div class="text-center mt-3">
+                <a href="{{ url_for('routes_bp.reset_request', from_user='student') }}" style="color: #800000; text-decoration: underline; font-weight: bold;">
+                    Forgot Password?
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+ 
+  .custom-thead {
+    background-color: #8b0000 !important;
+    color: white !important;
+  }
+
+  .custom-thead th {
+    background-color: #8b0000 !important;
+    color: white !important; 
+  }
+</style>
+
+<body style="background-color: #fffaf0;">
+  <div class="container my-4">
+
+    <h2 class="fw-bold text-center mb-4" style="color: #8B0000;">Manage Classes</h2>
+
+   <form class="d-flex align-items-center flex-wrap mb-4 gap-2" role="search" onsubmit="return false;" style="gap: 8px;">
+    <input class="form-control form-control-sm" type="search" placeholder="Search by instructor" id="searchInput" style="max-width: 200px;">
+    <button class="btn btn-success btn-sm" type="button">Search</button>
+</form>
+
+
+   <div class="table-responsive">
+      <table  id="studentTable" class="table table-bordered table-hover text-center align-middle mt-4">
+          <thead class="custom-thead"> <tr>
+            <th>S.No</th>
+            <th>Style</th>
+            <th>Level</th>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Instructor</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cls in classes %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ cls.style.name }}</td>
+            <td>{{ cls.level }}</td>
+            <td>{{ cls.day }}</td>
+            <td>{{ cls.time }}</td>
+            <td>{{ cls.instructor.name }}</td>
+            <td>
+              <div class="d-flex flex-column flex-md-row justify-content-center gap-2">
+                  <a href="{{ url_for('routes_bp.edit_class', class_id=cls.id) }}" class="btn btn-sm btn-warning w-100 w-md-auto">Edit</a>
+                  <a href="{{ url_for('routes_bp.delete_class', class_id=cls.id) }}" class="btn btn-danger btn-sm w-100 w-md-auto" onclick="return confirm('Are you sure?')">Delete</a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+
+<script>
+function filterStudents() {
+    var input = document.getElementById("searchInput").value.toLowerCase();
+    var rows = document.querySelectorAll("#studentTable tbody tr");
+
+    rows.forEach(function (row) {
+        var text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+
+document.getElementById("searchInput").addEventListener("keyup", filterStudents);
+document.querySelectorAll("#studentTable tbody tr")</script>
+
+{% endblock %}

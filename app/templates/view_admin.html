@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}View Admin{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color:  #fffaf0;
+    }
+    .profile-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #fffaf0;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(11, 1, 1, 0.1);
+        text-align: center;
+    }
+
+    .profile-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+    .profile-heading {
+        color: #8B0000;
+        font-weight: bold;
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .profile-info {
+        color: #333;
+        font-size: 16px;
+        margin: 8px 0;
+    }
+
+    .btn-back {
+        background-color: #8B0000;
+        color: white !important;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .btn-back:hover {
+        background-color: #a52a2a;
+        color: white !important;
+    }
+</style>
+
+<div class="profile-container">
+    {% if admin.photo %}
+    <img src="{{ url_for('static', filename=admin.photo) }}" class="profile-photo">
+    {% else %}
+    <i class="bi bi-person-circle" style="font-size: 100px; color: #aaa;"></i>
+    {% endif %}
+
+    <div class="profile-heading">{{ admin.name }}</div>
+    <div class="profile-info"><strong>Username:</strong> {{ admin.username }}</div>
+    <div class="profile-info"><strong>Email:</strong> {{ admin.email }}</div>
+    <div class="profile-info"><strong>Role:</strong> {{ admin.role }}</div>
+
+    <a href="{{ url_for('routes_bp.admin_list') }}" class="btn btn-back">Back to Admin List</a>
+</div>
+{% endblock %}
